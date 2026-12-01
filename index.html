@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wai Lynn Naing — Full-Stack Developer & Aspiring Project Coordinator</title>
+  <meta name="description" content="Wai Lynn Naing — Final-Year CS Student, MERN Stack Developer & Aspiring Project Coordinator based in Yangon, Myanmar." />
+  <meta name="theme-color" content="#020617" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Wai Lynn Naing — Full-Stack Developer & Aspiring Project Coordinator" />
+  <meta property="og:description" content="Building reliable web applications with the MERN stack and Agile workflows. Bridging technical execution and business goals." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/assets/profile.jpg" />
+  <link rel="icon" href="/assets/favicon.ico" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 5.5rem;
+    }
+
+    body {
+      background-color: #020617;
+    }
+
+    /* ---------- Scrollbar ---------- */
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: #020617; }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+      border: 2px solid #020617;
+    }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+
+    /* ---------- Background grid ---------- */
+    .bg-grid {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+
+    /* ---------- Navbar on scroll ---------- */
+    #navbar.nav-solid {
+      background-color: rgba(2, 6, 23, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom-color: rgba(30, 41, 59, 1);
+    }
+
+    /* ---------- Active nav link ---------- */
+    .nav-link.active {
+      color: #f8fafc;
+      background-color: rgba(30, 41, 59, 0.65);
+    }
+
+    /* ---------- Scroll reveal ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ---------- Tech tag pills ---------- */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 0.5rem;
+      border: 1px solid rgba(30, 41, 59, 1);
+      background-color: rgba(15, 23, 42, 0.75);
+      padding: 0.25rem 0.625rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      line-height: 1.4;
+      color: #cbd5e1;
+      transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+    }
+    .group:hover .tag {
+      border-color: rgba(56, 189, 248, 0.35);
+      color: #e2e8f0;
+    }
+    .tag-sky {
+      border-color: rgba(56, 189, 248, 0.3);
+      background-color: rgba(56, 189, 248, 0.08);
+      color: #7dd3fc;
+    }
+    .group:hover .tag-sky {
+      border-color: rgba(56, 189, 248, 0.6);
+      color: #bae6fd;
+    }
+
+    /* ---------- Reduced motion ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+
+<body class="bg-slate-950 font-sans text-slate-300 antialiased selection:bg-sky-500/30 selection:text-white">
+
+  <!-- ================= NAVBAR ================= -->
+  <header id="navbar" class="fixed inset-x-0 top-0 z-50 border-b border-transparent transition-all duration-300">
+    <nav class="mx-auto max-w-6xl px-5 sm:px-8" aria-label="Main navigation">
+      <div class="flex h-16 items-center justify-between">
+
+        <!-- Logo -->
+        <a href="#hero" class="group flex items-center gap-2.5 font-mono text-sm text-white">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-sky-500 to-emerald-400 text-sm font-bold text-slate-950 shadow-lg shadow-sky-500/20 transition group-hover:scale-105">
+            W
+          </span>
+          <span class="hidden tracking-tight sm:inline">
+            wai<span class="text-sky-400">.</span>lynn<span class="text-sky-400">.</span>naing
+          </span>
+        </a>
+
+        <!-- Desktop links -->
+        <ul class="hidden items-center gap-1 text-sm md:flex">
+          <li><a href="#about"    class="nav-link rounded-md px-3 py-2 text-slate-400 transition hover:bg-slate-800/60 hover:text-white">About</a></li>
+          <li><a href="#skills"   class="nav-link rounded-md px-3 py-2 text-slate-400 transition hover:bg-slate-800/60 hover:text-white">Skills</a></li>
+          <li><a href="#projects" class="nav-link rounded-md px-3 py-2 text-slate-400 transition hover:bg-slate-800/60 hover:text-white">Projects</a></li>
+          <li><a href="#contact"  class="nav-link rounded-md px-3 py-2 text-slate-400 transition hover:bg-slate-800/60 hover:text-white">Contact</a></li>
+        </ul>
+
+        <!-- Desktop CTA -->
+        <a href="#contact"
+           class="hidden items-center gap-2 rounded-lg border border-sky-500/30 bg-sky-500/10 px-4 py-2 text-sm font-medium text-sky-300 transition hover:border-sky-400/60 hover:bg-sky-500/20 hover:text-sky-200 md:inline-flex">
+          Get in touch
+        </a>
+
+        <!-- Mobile menu button -->
+        <button id="menu-btn" type="button"
+                class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-800 text-slate-300 transition hover:border-slate-700 hover:text-white md:hidden"
+                aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle navigation menu">
+          <svg id="icon-open" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5" />
+          </svg>
+          <svg id="icon-close" class="hidden h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile menu panel -->
+    <div id="mobile-menu" class="hidden border-t border-slate-800 bg-slate-950/95 backdrop-blur md:hidden">
+      <div class="space-y-1 px-5 py-4">
+        <a href="#about"    class="mobile-link block rounded-lg px-3 py-2.5 text-sm text-slate-300 transition hover:bg-slate-900 hover:text-white">About</a>
+        <a href="#skills"   class="mobile-link block rounded-lg px-3 py-2.5 text-sm text-slate-300 transition hover:bg-slate-900 hover:text-white">Skills</a>
+        <a href="#projects" class="mobile-link block rounded-lg px-3 py-2.5 text-sm text-slate-300 transition hover:bg-slate-900 hover:text-white">Projects</a>
+        <a href="#contact"  class="mobile-link block rounded-lg px-3 py-2.5 text-sm text-slate-300 transition hover:bg-slate-900 hover:text-white">Contact</a>
+        <a href="mailto:wn380994@gmail.com"
+           class="mt-3 block rounded-lg bg-sky-500 px-3 py-2.5 text-center text-sm font-semibold text-slate-950 transition hover:bg-sky-400">
+          Email me
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ================= HERO ================= -->
+    <section id="hero" class="relative overflow-hidden pt-32 pb-24 sm:pt-40 sm:pb-32">
+      <!-- Decorative background -->
+      <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+        <div class="absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_at_center,black,transparent_78%)]"></div>
+        <div class="absolute -top-32 left-1/2 h-[440px] w-[440px] -translate-x-1/2 rounded-full bg-sky-500/15 blur-[130px]"></div>
+        <div class="absolute -bottom-24 right-0 h-[340px] w-[340px] rounded-full bg-emerald-500/10 blur-[120px]"></div>
+      </div>
+
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="grid items-center gap-12 lg:grid-cols-12">
+
+            <!-- စာသား -->
+            <div class="lg:col-span-7">
+            <!-- Status badge -->
+          <div data-reveal>
+            <span class="inline-flex items-center gap-2 rounded-full border border-slate-800 bg-slate-900/60 px-3.5 py-1.5 text-xs font-medium text-slate-400 backdrop-blur">
+              <span class="relative flex h-2 w-2">
+                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
+              </span>
+              Open to Junior Dev, Project Coordinator &amp; IT Support roles
+            </span>
+          </div>
+
+          <!-- Name -->
+          <h1 data-reveal data-delay="80"
+              class="mt-7 text-4xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl">
+            Wai&nbsp;Lynn&nbsp;Naing
+          </h1>
+
+          <!-- Headline -->
+          <p data-reveal data-delay="160"
+             class="mt-5 text-lg font-semibold leading-snug text-slate-200 sm:text-2xl">
+            Final-Year CS Student
+            <span class="mx-1 hidden text-slate-600 sm:inline">|</span>
+            <span class="block text-sky-400 sm:inline">Full-Stack Developer (MERN)</span>
+            <span class="text-slate-500"> &amp; </span>
+            <span class="text-emerald-400">Aspiring Project Coordinator</span>
+          </p>
+
+          <!-- Sub-headline -->
+          <p data-reveal data-delay="240"
+             class="mt-5 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg">
+            Building reliable web applications and structured software workflows. Leveraging AI-assisted coding to bridge technical execution and business goals. Based in Yangon, Myanmar.
+          </p>
+
+          <!-- CTA buttons -->
+          <div data-reveal data-delay="320" class="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:flex-wrap">
+            <a href="#projects"
+               class="group inline-flex items-center justify-center gap-2 rounded-xl bg-sky-500 px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-lg shadow-sky-500/25 transition hover:-translate-y-0.5 hover:bg-sky-400 hover:shadow-sky-400/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">
+              View Projects
+              <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </a>
+
+            <a href="https://github.com/wn380994-droid" target="_blank" rel="noopener noreferrer"
+               class="group inline-flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-900/60 px-6 py-3.5 text-sm font-semibold text-slate-200 backdrop-blur transition hover:-translate-y-0.5 hover:border-slate-600 hover:bg-slate-800/80 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-500 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">
+              <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 .5C5.73.5.99 5.24.99 11.51c0 4.86 3.15 8.98 7.52 10.44.55.1.75-.24.75-.53 0-.26-.01-1.13-.02-2.05-3.06.67-3.71-1.3-3.71-1.3-.5-1.28-1.22-1.62-1.22-1.62-1-.68.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.2 3.2.92.1-.71.38-1.2.7-1.47-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.92 0 0 .92-.29 3.02 1.13a10.5 10.5 0 015.5 0c2.1-1.42 3.02-1.13 3.02-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.75 1.13 2.95 0 4.23-2.58 5.16-5.03 5.43.4.34.75 1.01.75 2.04 0 1.47-.01 2.66-.01 3.02 0 .29.2.64.76.53a10.52 10.52 0 007.5-10.44C23.01 5.24 18.27.5 12 .5z"/>
+              </svg>
+              GitHub
+            </a>
+
+            <a href="assets/Wai-Lynn-Naing-CV.pdf" download
+               class="group inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-6 py-3.5 text-sm font-semibold text-emerald-300 backdrop-blur transition hover:-translate-y-0.5 hover:border-emerald-400/60 hover:bg-emerald-500/20 hover:text-emerald-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+              </svg>
+              Download CV
+            </a>
+          </div>
+
+          <!-- Quick stack strip -->
+          <div data-reveal data-delay="400" class="mt-12 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.18em] text-slate-600">
+            <span>MERN Stack</span>
+            <span class="text-slate-800">/</span>
+            <span>AI-Assisted Coding</span>
+            <span class="text-slate-800">/</span>
+            <span>Agile &amp; Scrum</span>
+            <span class="text-slate-800">/</span>
+            <span>Project Coordination</span>
+          </div>
+
+        </div>
+
+             <!-- ပုံ -->
+            <div class="order-first lg:order-last lg:col-span-5" data-reveal data-delay="200">
+                <div class="relative mx-auto max-w-[320px] sm:max-w-sm">
+                    <div class="absolute -inset-4 rounded-[2rem] bg-gradient-to-tr from-sky-500/20 via-transparent to-emerald-400/20 blur-2xl"></div>
+
+                    <div class="relative overflow-hidden rounded-[2rem] border border-slate-800 bg-slate-900/60 p-2 shadow-2xl shadow-sky-500/10">
+                        <!-- Image aspect ratio changed to 4/5 and object-top applied to fix centering -->
+                         <img
+                            src="assets/profile.jpg"
+                            alt="Wai Lynn Naing profile photo"
+                            loading="eager"
+                             class="aspect-[4/5] w-full rounded-[1.6rem] object-cover object-center" 
+                          />
+                        
+                    </div>
+
+                    <div class="absolute -bottom-4 left-4 right-4 rounded-xl border border-slate-800 bg-slate-950/85 px-4 py-3 backdrop-blur">
+                        <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-500">Based in</p>
+                        <p class="text-sm font-medium text-white">Yangon, Myanmar</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section id="about" class="relative border-t border-slate-900 py-24 sm:py-28">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+
+        <div data-reveal class="max-w-2xl">
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-sky-400">01 — About</p>
+          <h2 class="mt-3 text-2xl font-bold tracking-tight text-white sm:text-3xl md:text-4xl">
+            Bridging the gap between code and business goals.
+          </h2>
+        </div>
+
+        <div class="mt-12 grid gap-10 lg:grid-cols-5">
+
+          <!-- Narrative -->
+          <div class="space-y-5 text-[15px] leading-relaxed text-slate-400 lg:col-span-3" data-reveal data-delay="80">
+            <p>
+              I'm a final-year <span class="font-medium text-slate-200">Bachelor of Computer Science (B.C.Sc.)</span> student at the
+              <span class="font-medium text-slate-200">University of Computer Studies, Pathein</span> (2022–2027). My technical foundation is centered around the <span class="text-sky-300">MERN Stack and database design</span>, and my primary career interest lies in Project Coordination and IT Support.
+            </p>
+            <p>
+              As a developer, I actively utilize <span class="text-slate-200">AI-assisted development (Agentic Coding)</span> to accelerate prototyping and delivery. This modern workflow allows me to focus more on system architecture, requirement gathering, and business logic rather than getting bogged down in repetitive coding tasks.
+            </p>
+            <p>
+              Long term, I'm working toward becoming a <span class="text-emerald-300">Project Manager</span> who can bridge the gap between technical teams and business operations. I care about Agile/Scrum methodologies, clear communication, and ensuring software actually solves the client's problem.
+            </p>
+            <p>
+              Since <span class="text-slate-200">November 2024</span>, I've been working as a
+              <span class="text-slate-200">Private Programming Tutor</span>, mentoring junior university students in Database Fundamentals, JavaScript, and Java SE — a role that sharpened my communication and leadership skills.
+            </p>
+          </div>
+
+          <!-- Info cards -->
+          <div class="space-y-4 lg:col-span-2" data-reveal data-delay="160">
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-900/40 p-5 transition duration-300 hover:border-slate-700 hover:bg-slate-900/70">
+              <div class="flex items-center gap-2.5">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-500/10 text-sky-400">
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5" />
+                  </svg>
+                </span>
+                <h3 class="text-sm font-semibold text-white">Education</h3>
+              </div>
+              <p class="mt-3 text-sm text-slate-300">B.C.Sc. — Computer Science</p>
+              <p class="mt-1 text-xs text-slate-500">University of Computer Studies, Pathein</p>
+              <p class="mt-1 font-mono text-[11px] text-slate-500">2022 – 2027 · Final Year</p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-900/40 p-5 transition duration-300 hover:border-slate-700 hover:bg-slate-900/70">
+              <div class="flex items-center gap-2.5">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-400">
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342" />
+                  </svg>
+                </span>
+                <h3 class="text-sm font-semibold text-white">Experience</h3>
+              </div>
+              <p class="mt-3 text-sm text-slate-300">Private Programming Tutor</p>
+              <p class="mt-1 text-xs text-slate-500">Database Fundamentals · JavaScript · Java SE</p>
+              <p class="mt-1 font-mono text-[11px] text-slate-500">Nov 2024 – Present</p>
+            </div>
+
+            <div class="rounded-2xl border border-slate-800 bg-slate-900/40 p-5 transition duration-300 hover:border-slate-700 hover:bg-slate-900/70">
+              <div class="flex items-center gap-2.5">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-500/10 text-sky-400">
+                  <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+                  </svg>
+                </span>
+                <h3 class="text-sm font-semibold text-white">Career Interests</h3>
+              </div>
+              <p class="mt-3 text-sm leading-relaxed text-slate-400">
+                Project Coordinator, IT Project Assistant, Project Support, Operations Assistant, and Junior Full-Stack Development.
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS ================= -->
+    <section id="skills" class="relative border-t border-slate-900 py-24 sm:py-28">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+
+        <div data-reveal class="max-w-2xl">
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-sky-400">02 — Technical Skills</p>
+          <h2 class="mt-3 text-2xl font-bold tracking-tight text-white sm:text-3xl md:text-4xl">
+            Tools I build and coordinate with.
+          </h2>
+          <p class="mt-4 text-[15px] leading-relaxed text-slate-400">
+            A stack centered on Full-Stack Development, data modeling, and structured Agile delivery.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-5 md:grid-cols-2">
+
+          <!-- Backend & MERN -->
+          <article data-reveal
+                   class="group rounded-2xl border border-slate-800 bg-slate-900/40 p-6 transition duration-300 hover:-translate-y-1 hover:border-sky-500/40 hover:bg-slate-900/70">
+            <div class="flex items-center gap-3">
+              <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500/10 text-sky-400 ring-1 ring-inset ring-sky-500/20">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 7.5l3 2.25-3 2.25m4.5 0h3m-9 8.25h13.5A2.25 2.25 0 0021 18V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v12a2.25 2.25 0 002.25 2.25z" />
+                </svg>
+              </span>
+              <h3 class="text-base font-semibold text-white">Development &amp; Languages</h3>
+            </div>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="tag tag-sky">MERN Stack</span>
+              <span class="tag">Node.js</span>
+              <span class="tag">Express.js</span>
+              <span class="tag">React</span>
+              <span class="tag">Java</span>
+              <span class="tag">Python</span>
+              <span class="tag">PHP</span>
+              <span class="tag">C++</span>
+              <span class="tag">C#</span>
+              <span class="tag">REST APIs</span>
+            </div>
+          </article>
+
+          <!-- Databases -->
+          <article data-reveal data-delay="80"
+                   class="group rounded-2xl border border-slate-800 bg-slate-900/40 p-6 transition duration-300 hover:-translate-y-1 hover:border-sky-500/40 hover:bg-slate-900/70">
+            <div class="flex items-center gap-3">
+              <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 ring-1 ring-inset ring-emerald-500/20">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 0v3.75m-16.5-3.75v3.75m16.5 0v3.75C20.25 16.153 16.556 18 12 18s-8.25-1.847-8.25-4.125v-3.75" />
+                </svg>
+              </span>
+              <h3 class="text-base font-semibold text-white">Databases &amp; Backend</h3>
+            </div>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="tag">MongoDB</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">SQLite</span>
+              <span class="tag">SQL</span>
+              <span class="tag">Database Design</span>
+            </div>
+          </article>
+
+          <!-- PM & SE Tools -->
+          <article data-reveal data-delay="160"
+                   class="group rounded-2xl border border-slate-800 bg-slate-900/40 p-6 transition duration-300 hover:-translate-y-1 hover:border-emerald-500/40 hover:bg-slate-900/70">
+            <div class="flex items-center gap-3">
+              <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 ring-1 ring-inset ring-emerald-500/20">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+              </span>
+              <h3 class="text-base font-semibold text-white">Project Management &amp; SE Tools</h3>
+            </div>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="tag">Agile &amp; Scrum</span>
+              <span class="tag">Jira (Scrum/Kanban)</span>
+              <span class="tag">User Stories</span>
+              <span class="tag">Draw.io (ERD, Flowcharts)</span>
+              <span class="tag">Git &amp; GitHub</span>
+              <span class="tag">Postman</span>
+              <span class="tag">SDLC</span>
+            </div>
+          </article>
+
+          <!-- Modern Workflow / Soft Skills -->
+          <article data-reveal data-delay="240"
+                   class="group rounded-2xl border border-slate-800 bg-slate-900/40 p-6 transition duration-300 hover:-translate-y-1 hover:border-sky-500/40 hover:bg-slate-900/70">
+            <div class="flex items-center gap-3">
+              <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500/10 text-sky-400 ring-1 ring-inset ring-sky-500/20">
+                <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 16.875h3.375m0 0h3.375m-3.375 0V13.5m0 3.375v3.375M6 10.5h2.25a2.25 2.25 0 002.25-2.25V6a2.25 2.25 0 00-2.25-2.25H6A2.25 2.25 0 003.75 6v2.25A2.25 2.25 0 006 10.5zm0 9.75h2.25A2.25 2.25 0 0010.5 18v-2.25a2.25 2.25 0 00-2.25-2.25H6a2.25 2.25 0 00-2.25 2.25V18A2.25 2.25 0 006 20.25zm9.75-9.75H18a2.25 2.25 0 002.25-2.25V6A2.25 2.25 0 0018 3.75h-2.25A2.25 2.25 0 0013.5 6v2.25a2.25 2.25 0 002.25 2.25z" />
+                </svg>
+              </span>
+              <h3 class="text-base font-semibold text-white">Modern Workflows &amp; Soft Skills</h3>
+            </div>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="tag tag-sky">AI-Assisted Coding (Agentic)</span>
+              <span class="tag">Client Communication</span>
+              <span class="tag">Project Planning</span>
+              <span class="tag">Team Coordination</span>
+              <span class="tag">Problem Solving</span>
+              <span class="tag">Technical Documentation</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section id="projects" class="relative border-t border-slate-900 py-24 sm:py-28">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+
+        <div data-reveal class="max-w-2xl">
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-sky-400">03 — Featured Projects</p>
+          <h2 class="mt-3 text-2xl font-bold tracking-tight text-white sm:text-3xl md:text-4xl">
+            Things I've designed and built.
+          </h2>
+          <p class="mt-4 text-[15px] leading-relaxed text-slate-400">
+            From full-stack platforms to offline system architecture — each project focused on reliable data flow and solving real problems.
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-6 md:grid-cols-2">
+
+          <!-- 01 RivalRadar (featured, spans 2 columns) -->
+          <article data-reveal
+                   class="group relative overflow-hidden rounded-2xl border border-slate-800 bg-gradient-to-br from-slate-900/70 to-slate-900/20 p-6 transition duration-300 hover:-translate-y-1 hover:border-sky-500/40 hover:shadow-[0_0_50px_-16px_rgba(56,189,248,0.45)] sm:p-8 md:col-span-2">
+            <div class="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-sky-500/10 blur-3xl transition group-hover:bg-sky-500/20"></div>
+
+            <div class="relative flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-sky-500/30 bg-sky-500/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-sky-300">
+                  Featured
+                </span>
+                <h3 class="mt-3 text-xl font-semibold text-white sm:text-2xl">RivalRadar</h3>
+              </div>
+              <span class="font-mono text-xs text-slate-600">01</span>
+            </div>
+
+            <p class="relative mt-4 max-w-2xl text-sm leading-relaxed text-slate-400">
+              A MERN stack competitor intelligence platform featuring dashboard analytics and AI-driven analysis for monitoring competitor websites and TikTok accounts. Designed the centralized dashboard to identify business strategy gaps.
+            </p>
+
+            <div class="relative mt-6 flex flex-wrap gap-2">
+              <span class="tag tag-sky">MongoDB</span>
+              <span class="tag tag-sky">Express.js</span>
+              <span class="tag tag-sky">React</span>
+              <span class="tag tag-sky">Node.js</span>
+              <span class="tag tag-sky">AI Integration</span>
+            </div>
+          </article>
+
+          <!-- 02 Diabetes Prediction -->
+          <article data-reveal data-delay="80"
+                   class="group relative flex flex-col rounded-2xl border border-slate-800 bg-gradient-to-b from-slate-900/60 to-slate-900/20 p-6 transition duration-300 hover:-translate-y-1 hover:border-sky-500/40 hover:shadow-[0_0_40px_-16px_rgba(56,189,248,0.45)]">
+            <div class="flex items-start justify-between gap-4">
+              <h3 class="text-lg font-semibold text-white">Diabetes Prediction Web App</h3>
+              <span class="font-mono text-xs text-slate-600">02</span>
+            </div>
+            <p class="mt-3 flex-1 text-sm leading-relaxed text-slate-400">
+              A full-stack web application integrated with machine learning risk prediction APIs. Managed backend functionality, database connectivity, and completed full API testing.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="tag">MERN Stack</span>
+              <span class="tag">ML API</span>
+              <span class="tag">REST API</span>
+            </div>
+            <a href="https://github.com/wn380994-droid/diabetes-risk-predictor" target="_blank" rel="noopener noreferrer"
+               class="mt-5 inline-flex w-fit items-center gap-1.5 text-sm font-medium text-emerald-400 transition hover:text-emerald-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">
+              <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 .5C5.73.5.99 5.24.99 11.51c0 4.86 3.15 8.98 7.52 10.44.55.1.75-.24.75-.53 0-.26-.01-1.13-.02-2.05-3.06.67-3.71-1.3-3.71-1.3-.5-1.28-1.22-1.62-1.22-1.62-1-.68.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.2 3.2.92.1-.71.38-1.2.7-1.47-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.92 0 0 .92-.29 3.02 1.13a10.5 10.5 0 015.5 0c2.1-1.42 3.02-1.13 3.02-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.75 1.13 2.95 0 4.23-2.58 5.16-5.03 5.43.4.34.75 1.01.75 2.04 0 1.47-.01 2.66-.01 3.02 0 .29.2.64.76.53a10.52 10.52 0 007.5-10.44C23.01 5.24 18.27.5 12 .5z"/>
+              </svg>
+              View Repository
+              <svg class="h-3.5 w-3.5 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+              </svg>
+            </a>             
+          </article>
+
+          <!-- 03 Clothing Shop POS -->
+          <article data-reveal data-delay="160"
+                   class="group relative flex flex-col rounded-2xl border border-slate-800 bg-gradient-to-b from-slate-900/60 to-slate-900/20 p-6 transition duration-300 hover:-translate-y-1 hover:border-emerald-500/40 hover:shadow-[0_0_40px_-16px_rgba(52,211,153,0.45)]">
+            <div class="flex items-start justify-between gap-4">
+              <h3 class="text-lg font-semibold text-white">Clothing Shop POS</h3>
+              <span class="font-mono text-xs text-slate-600">03</span>
+            </div>
+            <p class="mt-3 flex-1 text-sm leading-relaxed text-slate-400">
+              A local point-of-sale prototype for an offline clothing shop. <strong>Discussed potential business requirements with a prospective client</strong> and explored inventory, sales, and receipt management features.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="tag">System Architecture</span>
+              <span class="tag">Client Communication</span>
+              <span class="tag">Business Analysis</span>
+            </div>
+          </article>
+
+          <!-- 04 Interview-Practice -->
+          <article data-reveal data-delay="80"
+                   class="group relative flex flex-col rounded-2xl border border-slate-800 bg-gradient-to-b from-slate-900/60 to-slate-900/20 p-6 transition duration-300 hover:-translate-y-1 hover:border-sky-500/40 hover:shadow-[0_0_40px_-16px_rgba(56,189,248,0.45)] md:col-span-2 lg:col-span-1">
+            <div class="flex items-start justify-between gap-4">
+              <h3 class="text-lg font-semibold text-white">Interview-Practice</h3>
+              <span class="font-mono text-xs text-slate-600">04</span>
+            </div>
+            <p class="mt-3 flex-1 text-sm leading-relaxed text-slate-400">
+              An interactive computer vision interview preparation app utilizing hand gesture interactions and voice responses. Enabled users to select job positions, languages, and question counts.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="tag">Python</span>
+              <span class="tag">OpenCV</span>
+              <span class="tag">Computer Vision</span>
+            </div>
+            <a href="https://github.com/wn380994-droid/Interview-Practice" target="_blank" rel="noopener noreferrer"
+               class="mt-5 inline-flex w-fit items-center gap-1.5 text-sm font-medium text-emerald-400 transition hover:text-emerald-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">
+              <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 .5C5.73.5.99 5.24.99 11.51c0 4.86 3.15 8.98 7.52 10.44.55.1.75-.24.75-.53 0-.26-.01-1.13-.02-2.05-3.06.67-3.71-1.3-3.71-1.3-.5-1.28-1.22-1.62-1.22-1.62-1-.68.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.2 3.2.92.1-.71.38-1.2.7-1.47-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.92 0 0 .92-.29 3.02 1.13a10.5 10.5 0 015.5 0c2.1-1.42 3.02-1.13 3.02-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.75 1.13 2.95 0 4.23-2.58 5.16-5.03 5.43.4.34.75 1.01.75 2.04 0 1.47-.01 2.66-.01 3.02 0 .29.2.64.76.53a10.52 10.52 0 007.5-10.44C23.01 5.24 18.27.5 12 .5z"/>
+              </svg>
+              View Repository
+              <svg class="h-3.5 w-3.5 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+              </svg>
+            </a>          
+          </article>
+
+          <!-- 05 MLBB Imposter Game -->
+          <article data-reveal data-delay="160"
+                   class="group relative flex flex-col rounded-2xl border border-slate-800 bg-gradient-to-b from-slate-900/60 to-slate-900/20 p-6 transition duration-300 hover:-translate-y-1 hover:border-emerald-500/40 hover:shadow-[0_0_40px_-16px_rgba(52,211,153,0.45)]">
+            <div class="flex items-start justify-between gap-4">
+              <h3 class="text-lg font-semibold text-white">MLBB Imposter Game</h3>
+              <span class="font-mono text-xs text-slate-600">05</span>
+            </div>
+            <p class="mt-3 flex-1 text-sm leading-relaxed text-slate-400">
+              A web-based social deduction game with database-backed game history. Built using PHP and MySQL for robust backend data management.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="tag">PHP</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">JavaScript</span>
+            </div>
+
+            <a href="https://github.com/wn380994-droid/MLBB_Imposter" target="_blank" rel="noopener noreferrer"
+               class="mt-5 inline-flex w-fit items-center gap-1.5 text-sm font-medium text-emerald-400 transition hover:text-emerald-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">
+              <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 .5C5.73.5.99 5.24.99 11.51c0 4.86 3.15 8.98 7.52 10.44.55.1.75-.24.75-.53 0-.26-.01-1.13-.02-2.05-3.06.67-3.71-1.3-3.71-1.3-.5-1.28-1.22-1.62-1.22-1.62-1-.68.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.2 3.2.92.1-.71.38-1.2.7-1.47-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.92 0 0 .92-.29 3.02 1.13a10.5 10.5 0 015.5 0c2.1-1.42 3.02-1.13 3.02-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.75 1.13 2.95 0 4.23-2.58 5.16-5.03 5.43.4.34.75 1.01.75 2.04 0 1.47-.01 2.66-.01 3.02 0 .29.2.64.76.53a10.52 10.52 0 007.5-10.44C23.01 5.24 18.27.5 12 .5z"/>
+              </svg>
+              View Repository
+              <svg class="h-3.5 w-3.5 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+              </svg>
+            </a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact" class="relative border-t border-slate-900 py-24 sm:py-28">
+      <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+        <div class="absolute bottom-0 left-1/2 h-[300px] w-[600px] max-w-full -translate-x-1/2 rounded-full bg-sky-500/10 blur-[120px]"></div>
+      </div>
+
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+
+        <div data-reveal class="mx-auto max-w-2xl text-center">
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-sky-400">04 — Contact</p>
+          <h2 class="mt-3 text-2xl font-bold tracking-tight text-white sm:text-3xl md:text-4xl">
+            Let's build something reliable.
+          </h2>
+          <p class="mt-4 text-[15px] leading-relaxed text-slate-400">
+            Open to Junior Developer, Project Coordinator, IT Support, and Business Operations roles.
+          </p>
+        </div>
+
+        <div data-reveal data-delay="120"
+             class="mx-auto mt-12 grid max-w-4xl gap-4 sm:grid-cols-3">
+
+          <!-- Email -->
+          <a href="mailto:wn380994@gmail.com"
+             class="group flex flex-col rounded-2xl border border-slate-800 bg-slate-900/40 p-6 transition duration-300 hover:-translate-y-1 hover:border-sky-500/40 hover:bg-slate-900/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-500/10 text-sky-400 ring-1 ring-inset ring-sky-500/20 transition group-hover:bg-sky-500/20">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+              </svg>
+            </span>
+            <p class="mt-4 font-mono text-[11px] uppercase tracking-wider text-slate-500">Email</p>
+            <p class="mt-1 break-all text-sm font-medium text-slate-200 transition group-hover:text-sky-300">wn380994@gmail.com</p>
+          </a>
+
+          <!-- GitHub -->
+          <a href="https://github.com/wn380994-droid" target="_blank" rel="noopener noreferrer"
+             class="group flex flex-col rounded-2xl border border-slate-800 bg-slate-900/40 p-6 transition duration-300 hover:-translate-y-1 hover:border-sky-500/40 hover:bg-slate-900/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-800/80 text-slate-300 ring-1 ring-inset ring-slate-700 transition group-hover:bg-slate-700 group-hover:text-white">
+              <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 .5C5.73.5.99 5.24.99 11.51c0 4.86 3.15 8.98 7.52 10.44.55.1.75-.24.75-.53 0-.26-.01-1.13-.02-2.05-3.06.67-3.71-1.3-3.71-1.3-.5-1.28-1.22-1.62-1.22-1.62-1-.68.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.2 3.2.92.1-.71.38-1.2.7-1.47-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.92 0 0 .92-.29 3.02 1.13a10.5 10.5 0 015.5 0c2.1-1.42 3.02-1.13 3.02-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.75 1.13 2.95 0 4.23-2.58 5.16-5.03 5.43.4.34.75 1.01.75 2.04 0 1.47-.01 2.66-.01 3.02 0 .29.2.64.76.53a10.52 10.52 0 007.5-10.44C23.01 5.24 18.27.5 12 .5z"/>
+              </svg>
+            </span>
+            <p class="mt-4 font-mono text-[11px] uppercase tracking-wider text-slate-500">GitHub</p>
+            <p class="mt-1 break-all text-sm font-medium text-slate-200 transition group-hover:text-sky-300">@wn380994-droid</p>
+          </a>
+
+          <!-- Location -->
+          <div class="flex flex-col rounded-2xl border border-slate-800 bg-slate-900/40 p-6 transition duration-300 hover:border-slate-700 hover:bg-slate-900/70">
+            <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 ring-1 ring-inset ring-emerald-500/20">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+              </svg>
+            </span>
+            <p class="mt-4 font-mono text-[11px] uppercase tracking-wider text-slate-500">Location</p>
+            <p class="mt-1 text-sm font-medium text-slate-200">Yangon, Myanmar</p>
+          </div>
+
+        </div>
+
+        <!-- Big CTA -->
+        <div data-reveal data-delay="200" class="mx-auto mt-12 max-w-4xl">
+          <a href="mailto:wn380994@gmail.com"
+             class="group flex flex-col items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-gradient-to-r from-slate-900/80 to-slate-900/30 p-7 transition duration-300 hover:border-sky-500/40 hover:from-slate-900 sm:flex-row sm:p-8">
+            <div>
+              <p class="text-base font-semibold text-white sm:text-lg">Have a project or a role in mind?</p>
+              <p class="mt-1 text-sm text-slate-400">Send me an email — I usually reply within a day.</p>
+            </div>
+            <span class="inline-flex shrink-0 items-center gap-2 rounded-xl bg-sky-500 px-5 py-3 text-sm font-semibold text-slate-950 transition group-hover:bg-sky-400">
+              Say hello
+              <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </span>
+          </a>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="border-t border-slate-900 py-10">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 sm:flex-row sm:px-8">
+      <p class="font-mono text-xs text-slate-500">
+        © <span id="year">2025</span> Wai Lynn Naing. All rights reserved.
+      </p>
+      <p class="font-mono text-xs text-slate-600">
+        Built with HTML5 · Tailwind CSS · Vanilla JavaScript
+      </p>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button id="to-top" type="button"
+          class="fixed bottom-6 right-6 z-40 hidden h-11 w-11 items-center justify-center rounded-full border border-slate-700 bg-slate-900/80 text-slate-300 backdrop-blur transition hover:border-sky-400 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+          aria-label="Back to top">
+    <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 19.5V4.5m0 0l-6 6m6-6l6 6" />
+    </svg>
+  </button>
+
+  <!-- ================= SCRIPTS ================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------- 1. Footer year ---------- */
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      /* ---------- 2. Mobile menu ---------- */
+      const menuBtn    = document.getElementById('menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen   = document.getElementById('icon-open');
+      const iconClose  = document.getElementById('icon-close');
+
+      function setMenu(open) {
+        mobileMenu.classList.toggle('hidden', !open);
+        iconOpen.classList.toggle('hidden', open);
+        iconClose.classList.toggle('hidden', !open);
+        menuBtn.setAttribute('aria-expanded', String(open));
+      }
+
+      menuBtn.addEventListener('click', function () {
+        setMenu(mobileMenu.classList.contains('hidden'));
+      });
+
+      // Close menu when a mobile link is clicked
+      document.querySelectorAll('.mobile-link').forEach(function (link) {
+        link.addEventListener('click', function () { setMenu(false); });
+      });
+
+      // Close on Escape
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
+          setMenu(false);
+          menuBtn.focus();
+        }
+      });
+
+      // Reset mobile menu when resizing to desktop
+      window.addEventListener('resize', function () {
+        if (window.innerWidth >= 768) setMenu(false);
+      });
+
+      /* ---------- 3. Navbar background + active link on scroll ---------- */
+      const navbar   = document.getElementById('navbar');
+      const navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav-link'));
+      const sections = Array.prototype.slice.call(document.querySelectorAll('section[id]'));
+      const toTop    = document.getElementById('to-top');
+
+      function onScroll() {
+        const y = window.scrollY || window.pageYOffset;
+
+        // Navbar solid state
+        navbar.classList.toggle('nav-solid', y > 24);
+
+        // Back-to-top visibility
+        const showTop = y > 600;
+        toTop.classList.toggle('hidden', !showTop);
+        toTop.classList.toggle('flex', showTop);
+
+        // Active section
+        let currentId = '';
+        sections.forEach(function (section) {
+          if (y >= section.offsetTop - 140) currentId = section.id;
+        });
+
+        navLinks.forEach(function (link) {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+        });
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      toTop.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      /* ---------- 4. Scroll reveal animations ---------- */
+      const revealEls = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!prefersReduced && 'IntersectionObserver' in window) {
+        revealEls.forEach(function (el) {
+          el.classList.add('reveal');
+          const delay = el.getAttribute('data-delay');
+          if (delay) el.style.transitionDelay = delay + 'ms';
+        });
+
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+        revealEls.forEach(function (el) { observer.observe(el); });
+      }
+
+      /* ---------- 5. Smooth scroll fallback for older browsers ---------- */
+      if (!('scrollBehavior' in document.documentElement.style)) {
+        document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+          anchor.addEventListener('click', function (e) {
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+              e.preventDefault();
+              window.scrollTo(0, target.offsetTop - 80);
+            }
+          });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
